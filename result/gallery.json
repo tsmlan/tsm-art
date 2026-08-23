@@ -1,0 +1,66 @@
+{
+  "directory_structure": [
+    {
+      "type": "directory",
+      "name": "./images",
+      "contents": [
+        {
+          "type": "directory",
+          "name": "design",
+          "contents": [
+            {
+              "type": "file",
+              "name": "img (1).jpg"
+            },
+            {
+              "type": "file",
+              "name": "img (2).jpg"
+            },
+            {
+              "type": "file",
+              "name": "img (3).jpg"
+            }
+          ]
+        },
+        {
+          "type": "directory",
+          "name": "illust",
+          "contents": [
+            {
+              "type": "file",
+              "name": "img (1).jpg"
+            },
+            {
+              "type": "file",
+              "name": "img (2).jpg"
+            },
+            {
+              "type": "file",
+              "name": "img (3).jpg"
+            },
+            {
+              "type": "file",
+              "name": "img (4).jpg"
+            },
+            {
+              "type": "file",
+              "name": "img (5).jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "report",
+      "directories": 3,
+      "files": 8
+    }
+  ],
+  "metadata": {
+    "generation_timestamp": "2026-08-11T13:07:14.036Z",
+    "source_directory": "./images",
+    "target_directory": "./result",
+    "output_filename": "directory_export_Aug_11__06-07-pm_PKT.json",
+    "skipped_directories": []
+  }
+}

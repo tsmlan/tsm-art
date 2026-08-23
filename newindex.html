@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Thea Samuels Moselle - portfolio</title>
+
+    <link rel="stylesheet" href="./styles.css">
+
+</head>
+
+<body onload="start()">
+    <h1>Portfolio</h1>
+    <p id = "wrap"></p>
+    <div id="galleryWrapper"></div>
+
+
+
+</body>
+    <script type="text/javascript" src="./result/gallery.js"></script>
+    <script type="text/javascript" src="lightbox.js"></script>
+
+<script>
+
+function start(){
+    console.log(gallery)
+    let overstruct = gallery.directory_structure[0];
+    const galleryWrapper = document.getElementById("galleryWrapper")
+    overstruct.contents.reverse().forEach(element => {
+        if (element.type == "directory" && element.contents.length > 0){
+
+            let category = document.createElement("div");
+
+            let categoryname = document.createElement("H1");
+            categoryname.innerHTML = element.name;
+            category.appendChild(categoryname);
+
+            let gallery = document.createElement("div");
+            gallery.className = "gallery";
+
+            element.contents.forEach(file =>{
+                let img = document.createElement("img");
+                img.className = "tile";
+                img.src = "./images/"+element.name+"/"+file.name;
+                console.log(img.src);
+                gallery.appendChild(img);
+            });
+            category.append(gallery);
+
+            galleryWrapper.appendChild(category);
+
+
+        }
+        
+
+        
+        
+    });
+initimages();
+
+}
+
+
+// function fetchJSONData() {
+//     fetch('./result/gallery.json')
+//         .then(response => {
+//             if (!response.ok) {
+//                 throw new Error(`HTTP error! Status: ${response.status}`);
+//             }
+//             return response.json();  
+//         })
+//         .then(data => console.log(data))  
+//         .catch(error => console.error('Failed to fetch data:', error)); 
+// }
+</script>
+
+</html>
