@@ -1,152 +1,166 @@
 <!DOCTYPE html>
-<html><head>
-        <title>Thea Samuels Moselle - portfolio</title>
+<html>
 
- <link rel="stylesheet" href="style.css"> 
+<head>
+    <title>Thea Samuels Moselle - portfolio</title>
 
-    </head>
-    <body>
+    <link rel="stylesheet" href="./styles.css">
 
-        <div id="currentWrap" >
-            <div id="menu">
-                <button onclick="left()">&lt;</button>
-                <button onclick="display(-1)">×</button>
-                <button onclick="right()">&gt;</button>
-                
-                </div>
-                <div id="exit" onclick="display(-1)"></div>
+</head>
 
-                <div id="current">
-                
-                    <div id="pain">
-                        <div id="currentDisplay">
+<body onload="start()">
+    <h1>Portfolio</h1>
+    <p id="wrap"></p>
+    <div id="galleryWrapper"></div>
 
-                            <div id="description"></div>
-                            <img id="currentImage"></img>
-                        </div>
-                   </div>
 
-                </div>
-        </div>
-
-    <div id="wrapper">
-        <h1>Thea Samuels Moselle</h1>
-        <div class="gallery">
-            <h2>designs</h2>
-
-            <div id="design"></div>
-        </div>
-    <br>
-        <div class="gallery">
-            <h2>illustration</h2>
-            <div id="illust"></div>
-        </div>
-    </div>
-        
-
-    
 
 </body>
+<script type="text/javascript" src="./result/gallery.js"></script>
+<script type="text/javascript" src="lightbox.js"></script>
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+
 <script>
 
-    class Record{
-        constructor(path,description = ""){
-            this.path = path;
-            this.description = description;
-        }
+    const tabs = "tabs"
+
+    function start() {
+        console.log(gallery)
+        let overstruct = gallery.directory_structure[0];
+        const galleryWrapper = document.getElementById("galleryWrapper")
+        console.log(overstruct)
+        folderSearch(overstruct, galleryWrapper)
+        // overstruct.contents.reverse().forEach(element => {
+        //     if (element.type == "directory" && element.contents.length > 0){
+
+        //         let category = document.createElement("div");
+
+        //         let categoryname = document.createElement("H1");
+        //         categoryname.innerHTML = element.name;
+        //         category.appendChild(categoryname);
+
+        //         let gallery = document.createElement("div");
+        //         gallery.className = "gallery";
+
+        //         element.contents.forEach(file =>{
+        //             let img = document.createElement("img");
+        //             img.className = "tile";
+        //             img.src = "./images/"+element.name+"/"+file.name;
+        //             console.log(img.src);
+        //             gallery.appendChild(img);
+        //         });
+        //         category.append(gallery);
+
+        //         galleryWrapper.appendChild(category);
+
+
+        //     }
+
+
+
+
+        // });
+        initimages();
+        switchTab("design")
+
     }
-    class Category{
-        constructor(name){
-            this.values = new Array();
-            this.name = name;
+
+	
+function isFileImage(file) {
+    const acceptedImageTypes = ['gif', 'jpeg', 'png','jpg']
+    console.log(file.name.split('.')[1] )
+    return file && acceptedImageTypes.includes(file.name.split('.')[1]) ;
+}
+
+    function switchTab(category){
+          var x = document.getElementsByClassName("gallery_depth1");
+  for (i = 0; i < x.length; i++) {
+    x[i].style.display = "none";  
+  }
+  x = document.getElementById(tabs).childNodes.forEach(child=>{
+    child.classList.remove("selected")
+  })
+  
+        document.getElementById(category+"_tab").classList.add("selected");  
+
+        document.getElementById(category+"_category").style.display = "block";  
+    }
+
+    function folderSearch(folder, parent, depth = 0, url = [], parentname = "") {
+        if(!document.contains(document.getElementById(tabs))){
+
+            let tab = document.createElement("div")
+            tab.id = tabs
+            galleryWrapper.appendChild(tab)
+
+
         }
+        depth = depth + 1
+
+            if (depth == 2){
+
+        categorytab = document.createElement("button")
+        categorytab.id = folder.name+"_tab"
+        categorytab.addEventListener("click",()=>{
+            switchTab(folder.name);
+        })
+        categorytab.innerHTML= folder.name
+        document.getElementById(tabs).appendChild(categorytab)
+
+    }
+        console.log(parentname)
+        folder.contents.reverse().forEach(element => {
+            //console.log(element)
+            if (element.type == "directory" && ("contents" in element)) {
+                url.push(element.name);
+
+                //console.log(url.toString().replace(",","/"))
+                console.log(parentname)
+
+                //console.log(element)
+                let category = document.createElement("div");
+                
+                category.className=`gallery_depth${depth}`
+                category.id = `${element.name}_category`
+                let categoryname = document.createElement(`H${depth}`)
+                categoryname.classList.add(`category_depth${depth}`)
+                categoryname.innerHTML = element.name;
+                category.appendChild(categoryname)
+                parent.appendChild(category)
+
+                let gallery = document.createElement("div");
+                gallery.className = "gallery";
+                gallery.id = `${element.name}_gallery`
+                category.appendChild(gallery)
+                folderSearch(element, category, depth, url, parentname.concat("/" + element.name))
+
+            } else if (element.type == "file" && isFileImage(element)) {
+
+
+                let img = document.createElement("img");
+                img.className = "tile";
+                //console.log(url)
+                img.src = "./images" + parentname + "/" + element.name;
+                let galleryid = `${folder.name}_gallery`
+                console.log(galleryid);
+                document.getElementById(galleryid).appendChild(img);
+            }
+            //console.log("!")
+        });
     }
 
 
-
-
-
-
-
-
-function createGallery(subCategory, divId){
-    const imageContainer = document.getElementById(divId);
-
-for (let i = 0; i < subCategory.values.length; i++) {
-    const box = document.createElement('div')
-    box.className = "box";
-    const img = document.createElement('img');
-    img.setAttribute("class","image")
-    img.src = subCategory.values[i].path; // Ensure this path is correct
-    img.setAttribute("onclick","display("+i+","+subCategory.name+")");
-    img.id = ""+subCategory.name+i+"";
-
-    box.appendChild(img);
-    imageContainer.appendChild(box);
-}
-}
-
-function display(image, subCategory = currentSub){
-
-
-
-//document.getElementById("gallery").innerHTML=imgid;
-const current = document.getElementById("currentWrap");
-if (image === -1){
-    current.style.display="none";
-    currentSub = null;
-}
-
-else{
-    currentImg = image;
-    currentSub = subCategory;
-    current.style.display="inline-block";
-    //current.setAttribute("onclick","display("+0+")");
-    //img = document.createElement("img");
-    //img.src = `images/img (${imgid}).jpg`;
-    document.getElementById("currentImage").src = subCategory.values[image].path;
-    document.getElementById("description").innerHTML = subCategory.values[image].description;
-}
-
-
-}
-
-
-function left(){display((currentImg+currentSub.values.length-1)%currentSub.values.length)};
-function right(){display((currentImg+1)%currentSub.values.length)};
-document.addEventListener("keydown",(event)=>{
-switch (event.key) {
-    case "ArrowLeft": case "a":
-        left();
-        break;
-    case "ArrowRight": case "d":
-        right();
-        break;
-    case "Escape": case "Backspace":
-        display(-1,null);
-        break;
-    default:
-        break;
-}
-
-})
-const designs = new Category("designs");
-    designs.values.push(new Record("images\\design\\img (1).jpg"));
-    designs.values.push(new Record("images\\design\\img (2).jpg"));
-    designs.values.push(new Record("images\\design\\img (3).jpg"));
-
-const illustr = new Category("illustr");
-illustr.values.push(new Record("images\\illust\\img (1).jpg","<h>A level work, Royal Academy architecture study</h>"));
-illustr.values.push(new Record("images\\illust\\img (2).jpg","<h>A level final piece</h>"));
-illustr.values.push(new Record("images\\illust\\img (3).jpg","<h>A level work, local church study</h>"));
-illustr.values.push(new Record("images\\illust\\img (4).jpg","<h>Personal architecture study</h>"));
-illustr.values.push(new Record("images\\illust\\img (5).jpg","<h>A level work, digital photo study</h>"));
-
-let currentImg = null;
-let currentSub = null;
-createGallery(illustr,"illust");
-createGallery(designs,"design");
-
-
+    // function fetchJSONData() {
+    //     fetch('./result/gallery.json')
+    //         .then(response => {
+    //             if (!response.ok) {
+    //                 throw new Error(`HTTP error! Status: ${response.status}`);
+    //             }
+    //             return response.json();  
+    //         })
+    //         .then(data => console.log(data))  
+    //         .catch(error => console.error('Failed to fetch data:', error)); 
+    // }
 </script>
+
 </html>

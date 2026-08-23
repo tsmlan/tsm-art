@@ -1,4 +1,12 @@
 const lightbox = document.createElement("div")
+const description = document.createElement("div")
+description.innerHTML= "description"
+description.id = "lightbox_desc"
+const imagebox = document.createElement("div")
+imagebox.id = "imagebox"
+lightbox.appendChild(imagebox)
+//lightbox.appendChild(description)
+
 lightbox.id = "lightbox"
 document.body.appendChild(lightbox)
 function initimages(){
@@ -13,10 +21,10 @@ images.forEach(image=>{
         currentimg = image;
         const img = document.createElement("img")
         img.src = image.src
-        while (lightbox.firstChild){
-            lightbox.removeChild(lightbox.firstChild)
+        while (imagebox.firstChild){
+            imagebox.removeChild(imagebox.firstChild)
         }
-        lightbox.appendChild(img)        
+        imagebox.appendChild(img)        
     })
 })
 }

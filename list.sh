@@ -28,26 +28,11 @@ error_exit() {
   exit 1
 }
 
-# Prompt for source directory
-read -rp "Enter the source directory: " SRC_DIR
-if [ ! -d "$SRC_DIR" ]; then
-  error_exit "Source directory does not exist."
-fi
 
-# Prompt for target directory
-read -rp "Enter the target directory for the export: " TARGET_DIR
-if [ ! -d "$TARGET_DIR" ]; then
-  read -rp "Target directory does not exist. Create it? (y/n): " RESP
-  if [[ "$RESP" =~ ^[Yy]$ ]]; then
-    if ! mkdir -p "$TARGET_DIR"; then
-      error_exit "Failed to create target directory."
-    fi
-  else
-    error_exit "Target directory is required."
-  fi
-fi
 
 # Define output filename
+SRC_DIR="./images"
+TARGET_DIR="./result"
 FILENAME="gallery.js"
 OUTPUT_FILE="$TARGET_DIR/$FILENAME"
 
